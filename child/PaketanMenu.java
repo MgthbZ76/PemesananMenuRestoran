@@ -1,6 +1,6 @@
 package child;
 
-class PaketanMenu {
+public class PaketanMenu {
     public Menu menuRef;
     public int jumlahPorsi;
 
