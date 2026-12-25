@@ -1,5 +1,9 @@
 package parent;
 
+import child.Menu;
+import child.NodePaketanMenu;
+import child.PaketanMenu;
+
 public class SLLPaket {
     public NodePaket headPaket;
 
@@ -67,27 +71,158 @@ public class SLLPaket {
         return 1;
     }
 
-    //public int insertPaketanMenu(String idPaket, Menu menu, int jumlahPorsi) {
-    
-    //}
+    public int insertPaketanMenu(String idPaket, 
+        Menu menu, 
+        int jumlahPorsi) {
 
-    //public NodePaketanMenu searchPaketanMenu(String idPaket, String kodeMenu) {
-    
-    //}
+        NodePaket parent = searchPaket(idPaket);
 
-    //public int deletePaketanMenu(String idPaket, String kodeMenu) {
-    
-    //}
+        if (parent == null || menu == null || jumlahPorsi <= 0) {
+            return 0;
+        }
 
-    //public void printPaket() {
+        if (searchPaketanMenu(idPaket, menu.getKode()) != null) {
+            return 0;
+        }
 
-    //}
+        PaketanMenu dataBaru = new PaketanMenu(menu, jumlahPorsi);
 
-    //public int countMenuDalamPaket(String idPaket) {
-    
-    //}
+        NodePaketanMenu newNode = new NodePaketanMenu(dataBaru);
+        
+        // Insert First pada Child List
+        newNode.next = parent.child;
+        parent.child = newNode;
 
-    //public int countPaketDenganMenu(String kodeMenu) {
-    
-    //}
+        return 1;
+    }
+
+    public NodePaketanMenu searchPaketanMenu(String idPaket, String kodeMenu) {
+        
+        NodePaket parent = searchPaket(idPaket);
+        NodePaketanMenu current = null;
+        NodePaketanMenu hasil = null;
+
+        if (parent != null) {
+            current = parent.child;
+
+            while (current != null && hasil == null) {
+                if (current.data.menuRef.getKode().equals(kodeMenu)) {
+                    hasil = current;
+                } else {
+                    current = current.next;
+                }
+            }
+        }
+
+        return hasil;
+    }
+
+    public int deletePaketanMenu(String idPaket, String kodeMenu) {
+        
+        NodePaket parent = searchPaket(idPaket);
+
+        if (parent == null) {
+            return 0;
+        }
+
+        NodePaketanMenu current = parent.child;
+        NodePaketanMenu prev = null;
+
+        while (current != null
+                && !current.data.menuRef.getKode().equals(kodeMenu)) {
+
+            prev = current;
+            current = current.next;
+        }
+
+        if (current == null) {
+            return 0;
+        }
+
+        if (prev == null) {
+            parent.child = current.next;
+        } else {
+            prev.next = current.next;
+        }
+
+        current.next = null;
+
+        return 1;
+    }
+
+    public void printPaket() {
+
+        NodePaket current = headPaket;
+
+        if (headPaket == null) {
+            System.out.println("Belum ada paket.");
+        } else {
+            while (current != null) {
+
+                System.out.println("\n" + current.data.toString());
+                System.out.println("Daftar Menu:");
+
+                NodePaketanMenu currentChild = current.child;
+
+                if (currentChild == null) {
+                    System.out.println("  Belum ada menu dalam paket.");
+                }
+
+                while (currentChild != null) {
+                    System.out.println("  "
+                            + currentChild.data.menuRef.getNama()
+                            + " | Porsi: "
+                            + currentChild.data.jumlahPorsi);
+
+                    currentChild = currentChild.next;
+                }
+                current = current.next;
+            }
+        }
+    }
+
+    public int countMenuDalamPaket(String idPaket) {
+        
+        NodePaket parent = searchPaket(idPaket);
+        int jumlah = 0;
+
+        if (parent != null) {
+            NodePaketanMenu current = parent.child;
+
+            while (current != null) {
+                jumlah++;
+                current = current.next;
+            }
+        }
+
+        return jumlah;
+    }
+
+    public int countPaketDenganMenu(String kodeMenu) {
+        
+        NodePaket current = headPaket;
+        int jumlah = 0;
+
+        while (current != null) {
+
+            NodePaketanMenu currentChild = current.child;
+            boolean ditemukan = false;
+
+            while (currentChild != null && !ditemukan) {
+
+                if (currentChild.data.menuRef.getKode().equals(kodeMenu)) {
+                    ditemukan = true;
+                } else {
+                    currentChild = currentChild.next;
+                }
+            }
+
+            if (ditemukan) {
+                jumlah++;
+            }
+            current = current.next;
+        }
+
+        return jumlah;
+    }
 }

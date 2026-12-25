@@ -8,4 +8,8 @@ public class NodePaketanMenu {
         this.data = data;
         this.next = null;
     }
+
+    public String toString() {
+        return data.toString();
+    }
 }
