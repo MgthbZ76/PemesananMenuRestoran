@@ -24,45 +24,34 @@ public class SLLMenu {
 
     public NodeMenu search(String kode) {
         NodeMenu current = head;
-        
-        if (current == null) {
-            return null;
-        } else {
-            while (current != null) {
-                if (current.data.getKode().equals(kode)) {
-                    return current;
-                }
+
+        while (current != null && !current.data.getKode().equals(kode)) {
             current = current.next;
-            }
         }
-        return null;
+        return current;
     }
 
     public int delete(Menu data) {
-        if (head == null) {
-            System.out.println("List Kosong");
-            return 0;
-        }
-
-        if (head.data.getKode().equals(data.getKode())) {
-            head = head.next;
-            System.out.println("Menu dengan ID " + data.getKode() + " telah dihapus");
-            return 1;
-        }
-
         NodeMenu current = head;
+        NodeMenu sebelum = null;
 
-        while (current.next != null) {
-            if (current.next.data.getKode().equals(data.getKode())) {
-                current.next = current.next.next;
-                System.out.println("Menu dengan ID " + data.getKode() + " telah dihapus");
-                return 1;
-            }
+        while (current != null && !current.data.getKode().equals(data.getKode())) {
+            sebelum = current;
             current = current.next;
         }
 
-        System.out.println("Menu dengan ID " + data.getKode() + " tidak ditemukan");
-        return 0;
+        if (current == null) {
+            System.out.println("Menu dengan ID " + data.getKode() + " tidak ditemukan");
+            return 0;
+        }
+
+        if (sebelum == null) {
+            head = current.next;
+        } else {
+            sebelum.next = current.next;
+        }
+        System.out.println("Menu dengan ID " + data.getKode() + " telah dihapus");
+        return 1;
     }
 
     public void printMenu() {

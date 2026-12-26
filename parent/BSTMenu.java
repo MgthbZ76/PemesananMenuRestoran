@@ -6,51 +6,48 @@ public class BSTMenu {
     private NodeBSTMenu root;
 
     public int insert(Menu data) {
-        NodeBSTMenu nn = new NodeBSTMenu(data);
-
-        if (root == null) {
-            root = nn;
-            return 1;
+        if (search(data.getKode()) != null) {
+            return 0;
         }
 
+        NodeBSTMenu nn = new NodeBSTMenu(data);
         NodeBSTMenu current = root;
+        NodeBSTMenu induk = null;
 
-        while (true) {
-            int hasil = data.getKode().compareTo(current.data.getKode());
-
-            if (hasil == 0) {
-                return 0;
-            } else if (hasil < 0) {
-                if (current.left == null) {
-                    current.left = nn;
-                    return 1;
-                }
+        while (current != null) {
+            induk = current;
+            if (data.getKode().compareTo(current.data.getKode()) < 0) {
                 current = current.left;
             } else {
-                if (current.right == null) {
-                    current.right = nn;
-                    return 1;
-                }
                 current = current.right;
             }
         }
+
+        if (induk == null) {
+            root = nn;
+        } else if (data.getKode().compareTo(induk.data.getKode()) < 0) {
+            induk.left = nn;
+        } else {
+            induk.right = nn;
+        }
+        return 1;
     }
 
     public Menu search(String Kode) {
         NodeBSTMenu current = root;
 
-        while (current != null) {
-            int hasil = Kode.compareTo(current.data.getKode());
-
-            if (hasil == 0) {
-                return current.data;
-            } else if (hasil < 0) {
+        while (current != null && !current.data.getKode().equals(Kode)) {
+            if (Kode.compareTo(current.data.getKode()) < 0) {
                 current = current.left;
             } else {
                 current = current.right;
             }
         }
-        return null;
+
+        if (current == null) {
+            return null;
+        }
+        return current.data;
     }
 
     public int delete(String Kode) {
