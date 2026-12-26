@@ -1,6 +1,6 @@
 package parent;
 
-class Paket {
+public class Paket {
     private String idPaket;
     private String namaPaket;
     private String deskripsi;
