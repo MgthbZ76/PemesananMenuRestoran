@@ -9,6 +9,7 @@ public class NodePesanan {
         this.next = null;
     }
 
+    @Override
     public String toString() {
         return data.toString();
     }
