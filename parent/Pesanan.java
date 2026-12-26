@@ -27,7 +27,12 @@ public class Pesanan {
     public boolean isStatusBayar() {
         return statusBayar;
     }
+
+    public void setStatusBayar(boolean statusBayar){
+        this.statusBayar = statusBayar;
+    }
     
+    @Override
     public String toString() {
         return "Nomor Pesanan: " + noPesanan + 
         "\nNama Pelanggan: " + namaPelanggan + 
