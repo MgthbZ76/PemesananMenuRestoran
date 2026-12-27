@@ -104,7 +104,7 @@ public class SLLRelasi {
             return 0;
         }
 
-        if(relasi.data.getParent().data.isStatusBayar() == false){
+        if(relasi.data.getParent().data.isStatusBayar()){
             return -1;    
         }
 
