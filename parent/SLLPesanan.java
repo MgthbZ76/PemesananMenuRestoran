@@ -4,6 +4,10 @@ public class SLLPesanan {
     public NodePesanan head;
 
     public int insertPesanan(Pesanan data) {
+        if (searchPesanan(data.getNoPesanan()) != null) {
+            return 0;
+        }
+
         NodePesanan nn = new NodePesanan(data);
         NodePesanan current = head;
 
@@ -35,6 +39,28 @@ public class SLLPesanan {
             }
         }
         return null;
+    }
+
+    public NodePesanan searchPesananByPelanggan(String namaPelanggan){
+        NodePesanan current = head;
+        NodePesanan hasil = null;
+
+        while (current != null) {
+            if (namaPelanggan != null
+                    && namaPelanggan.equalsIgnoreCase(current.data.getNamaPelanggan())) {
+                if (hasil == null) {
+                    hasil = current;
+                }
+                System.out.println(current.data);
+            }
+            current = current.next;
+        }
+
+        if (hasil == null) {
+            System.out.println("Pesanan untuk pelanggan " + namaPelanggan + " tidak ditemukan.");
+        }
+
+        return hasil;
     }
 
     public int deletePesanan(Pesanan data) {

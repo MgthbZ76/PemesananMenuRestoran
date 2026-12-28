@@ -18,7 +18,7 @@ public class Relasi {
         this.namaMenuSaatPesan = namaMenuSaatPesan;
         this.hargaSaatPesan = hargaSaatPesan;
 
-        if(catatan.isBlank()){
+        if(catatan == null || catatan.isBlank()){
             this.catatan = "-";
         } else{
             this.catatan = catatan;
