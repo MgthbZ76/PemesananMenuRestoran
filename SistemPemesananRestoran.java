@@ -82,14 +82,111 @@ public class SistemPemesananRestoran {
         prosedurCetakStruk("002");
 
         prosedurTampilRiwayat();
+        prosedurCariRiwayatPelanggan("Andi");
         prosedurLaporanPenjualan();
         prosedurMenuTerlaris();
         prosedurMenuPenjualanTerendah();
         prosedurMenuFavorit("Andi");
+
+         // // Data masih kosong
+        // prosedurShowAllMenu();
+        // prosedurShowAllPaket();
+        // prosedurCariMenu("001");
+        // prosedurTampilRiwayat();
+        // prosedurLaporanPenjualan();
+        // prosedurMenuTerlaris();
+        // prosedurMenuPenjualanTerendah();
+        // prosedurMenuFavorit("Andi");
+
+        // // Menu
+        // prosedurTambahMenu("001", "Nasi Goreng", "Makanan", 30000);
+        // prosedurTambahMenu("002", "Es Teh", "Minuman", 5000);
+        // prosedurTambahMenu("001", "Mie Goreng", "Makanan", 25000); // kode dobel
+        // prosedurTambahMenu("003", "Gratis", "Makanan", 0);         // harga nol
+        // prosedurTambahMenu("004", "Minus", "Makanan", -5000);      // harga negatif
+        // prosedurCariMenu("999");
+        // prosedurUbahMenu("999", "Tidak Ada", 10000);
+        // prosedurUbahMenu("001", "Nasi Goreng", -1);
+        // prosedurNonaktifkanMenu("999");
+        // prosedurHapusMenu("999");
+
+        // // Paket
+        // prosedurTambahPaket("P1", "Hemat", "Paket hemat");
+        // prosedurTambahPaket("P1", "Dobel", "ID sama");             // ID dobel
+        // prosedurTambahPaket("P2", "Kosong", "Tanpa menu");
+        // prosedurTambahMenuKePaket("P1", "001", 1);
+        // prosedurTambahMenuKePaket("P1", "001", 1);                 // menu dobel
+        // prosedurTambahMenuKePaket("P1", "999", 1);                 // menu tidak ada
+        // prosedurTambahMenuKePaket("P9", "001", 1);                 // paket tidak ada
+        // prosedurTambahMenuKePaket("P1", "002", 0);                 // porsi nol
+        // prosedurTambahMenuKePaket("P1", "002", -2);                // porsi negatif
+        // prosedurCariPaket("P9");
+        // prosedurUbahPaket("P9", "Tidak Ada", "-");
+        // prosedurHargaPaket("P9");
+        // prosedurHapusMenuDariPaket("P1", "999");
+        // prosedurHapusPaket("P9");
+        // prosedurHapusMenu("001");                                  // dipakai paket
+
+        // // Pesanan
+        // prosedurBuatPesanan("001", 1, "Andi");
+        // prosedurBuatPesanan("001", 2, "Sari");                     // nomor dobel
+        // prosedurHitungTotal("001");                                // masih kosong
+        // prosedurBayarPesanan("001", 100000);                       // masih kosong
+        // prosedurCetakStruk("001");                                 // belum dibayar
+        // prosedurTambahItemPesanan("999", "001", 1);                // pesanan tidak ada
+        // prosedurTambahItemPesanan("001", "999", 1);                // menu tidak ada
+        // prosedurTambahItemPesanan("001", "001", 0);                // porsi nol
+        // prosedurTambahItemPesanan("001", "001", -3);               // porsi negatif
+        // prosedurPesanPaket("999", "P1", 1);
+        // prosedurPesanPaket("001", "P9", 1);
+        // prosedurPesanPaket("001", "P1", -1);
+        // prosedurPesanPaket("001", "P2", 1);                        // paket kosong
+        // prosedurUbahJumlahPorsi("001", "001", 2);                  // item belum ada
+
+        // prosedurTambahItemPesanan("001", "001", 1);
+        // prosedurUbahJumlahPorsi("001", "001", -1);
+        // prosedurUbahJumlahPorsi("999", "001", 2);
+        // prosedurBatalkanItem("001", "002");                        // item tidak ada
+        // prosedurBatalkanItem("999", "001");
+        // prosedurHapusPaket("P1");
+        // prosedurHapusMenu("001");                                  // sudah dipesan
+
+        // // Menu nonaktif
+        // prosedurNonaktifkanMenu("002");
+        // prosedurTambahItemPesanan("001", "002", 1);
+        // prosedurTambahMenuKePaket("P2", "002", 1);
+
+        // // Pembayaran dan setelah lunas
+        // prosedurBayarPesanan("999", 100000);
+        // prosedurBayarPesanan("001", -100000);                      // uang negatif
+        // prosedurBayarPesanan("001", 1000);                         // uang kurang
+        // prosedurBayarPesanan("001", 100000);                       // berhasil
+        // prosedurBayarPesanan("001", 100000);                       // bayar dua kali
+        // prosedurTambahItemPesanan("001", "001", 1);
+        // prosedurUbahJumlahPorsi("001", "001", 5);
+        // prosedurBatalkanItem("001", "001");
+        // prosedurBatalkanPesanan("001");
+
+        // // Pembatalan
+        // prosedurBatalkanPesanan("999");
+        // prosedurBuatPesanan("002", 2, "Sari");
+        // prosedurBatalkanPesanan("002");
+        // prosedurBuatPesanan("002", 3, "Budi");                     // nomor bekas batal
+        // prosedurTambahItemPesanan("002", "001", 1);
+        // prosedurBayarPesanan("002", 100000);
+        // prosedurStatusPesanan("002");
+        // prosedurStatusPesanan("999");
+        // prosedurCetakStruk("999");
+        // prosedurCariRiwayatPelanggan("Tono");                      // tidak ada
+        // prosedurMenuFavorit("Tono");
     }
 
     void prosedurTambahMenu(String kode, String nama, String kategori, int harga) {
         System.out.println("Menambahkan menu baru " + nama);
+        if (harga <= 0) {
+            System.out.println("Harga harus lebih dari 0");
+            return;
+        }
         Menu menu = new Menu(kode, nama, kategori, harga);
         if (bstMenu.insert(menu) == 1) {
             daftarMenu.insert(menu);
@@ -119,6 +216,8 @@ public class SistemPemesananRestoran {
         Menu menu = bstMenu.search(kode);
         if (menu == null) {
             System.out.println("Menu tidak ditemukan");
+        } else if (harga <= 0) {
+            System.out.println("Harga harus lebih dari 0");
         } else {
             menu.setNama(nama);
             menu.setHarga(harga);
@@ -270,9 +369,13 @@ public class SistemPemesananRestoran {
         } else if (daftarRelasi.insertRelasi(pesanan, menu, jumlahPorsi, "") == 1) {
             System.out.println("Item berhasil ditambahkan");
         } else {
-            int porsiLama = daftarRelasi.searchRelasi(pesanan, menu).data.getJumlahPorsi();
-            daftarRelasi.ubahJumlahPorsi(pesanan, menu, porsiLama + jumlahPorsi);
-            System.out.println("Porsi item ditambah");
+            NodeRelasi lama = daftarRelasi.searchRelasi(pesanan, menu);
+            if (lama != null && daftarRelasi.ubahJumlahPorsi(pesanan, menu,
+                    lama.data.getJumlahPorsi() + jumlahPorsi) == 1) {
+                System.out.println("Porsi item ditambah");
+            } else {
+                System.out.println("Gagal menambah porsi item");
+            }
         }
     }
 
@@ -288,6 +391,8 @@ public class SistemPemesananRestoran {
             System.out.println("Paket tidak ditemukan");
         } else if (jumlahPaket <= 0) {
             System.out.println("Jumlah paket tidak valid");
+        } else if (paket.child == null) {
+            System.out.println("Paket masih kosong");
         } else if (adaMenuNonaktif(paket)) {
             System.out.println("Paket berisi menu nonaktif");
         } else {
@@ -412,6 +517,14 @@ public class SistemPemesananRestoran {
         }
     }
 
+    void prosedurCariRiwayatPelanggan(String namaPelanggan) {
+        System.out.println("Prosedur cari riwayat pelanggan " + namaPelanggan);
+        System.out.println("Pesanan tercatat:");
+        daftarPesanan.searchPesananByPelanggan(namaPelanggan);
+        System.out.println("Pesanan dibatalkan:");
+        daftarBatal.searchPesananByPelanggan(namaPelanggan);
+    }
+
     void prosedurLaporanPenjualan() {
         System.out.println("Prosedur laporan penjualan");
         for (NodeMenu m = daftarMenu.head; m != null; m = m.next) {
@@ -419,14 +532,19 @@ public class SistemPemesananRestoran {
         }
         int transaksi = 0;
         int pendapatan = 0;
+        int totalPajak = 0;
         for (NodePesanan p = daftarPesanan.head; p != null; p = p.next) {
             if (p.data.isStatusBayar()) {
                 transaksi++;
-                pendapatan += hitungTotal(p);
+                int subtotal = hitungSubtotal(p);
+                pendapatan += subtotal;
+                totalPajak += hitungPajak(subtotal);
             }
         }
         System.out.println("Jumlah transaksi: " + transaksi);
-        System.out.println("Total pendapatan: " + pendapatan);
+        System.out.println("Total pendapatan (tanpa pajak): " + pendapatan);
+        System.out.println("Total pajak: " + totalPajak);
+        System.out.println("Total uang diterima: " + (pendapatan + totalPajak));
     }
 
     void prosedurMenuTerlaris() {
@@ -446,6 +564,10 @@ public class SistemPemesananRestoran {
 
     void prosedurMenuPenjualanTerendah() {
         System.out.println("Prosedur menu penjualan terendah");
+        if (daftarMenu.head == null) {
+            System.out.println("Daftar menu kosong");
+            return;
+        }
         int min = Integer.MAX_VALUE;
         for (NodeMenu m = daftarMenu.head; m != null; m = m.next) {
             if (terjual(m) < min) {
@@ -514,4 +636,4 @@ public class SistemPemesananRestoran {
             }
         }
     }
-} 
+}
