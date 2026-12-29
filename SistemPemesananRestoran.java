@@ -64,6 +64,8 @@ public class SistemPemesananRestoran {
         System.out.println();
         prosedurUbahPaket("001", "Hemat Pagi", "Paket sarapan");
         System.out.println();
+        prosedurJumlahData("001", "001");
+        System.out.println();
         prosedurHargaPaket("001");
         System.out.println();
         prosedurHapusMenuDariPaket("002", "004");
@@ -232,7 +234,7 @@ public class SistemPemesananRestoran {
         if (menu == null) {
             System.out.println("Menu tidak ditemukan");
         } else {
-            System.out.println(menu);
+            System.out.println("Menu berhasil ditemukan: " + menu);
         }
     }
 
@@ -246,6 +248,7 @@ public class SistemPemesananRestoran {
         } else {
             menu.setNama(nama);
             menu.setHarga(harga);
+            System.out.println("Menu berhasil diubah");
         }
     }
 
@@ -256,6 +259,7 @@ public class SistemPemesananRestoran {
             System.out.println("Menu tidak ditemukan");
         } else {
             menu.setAktif(false);
+            System.out.println("Menu berhasil dinonaktifkan");
         }
     }
 
@@ -338,6 +342,14 @@ public class SistemPemesananRestoran {
         if (daftarPaket.deletePaket(idPaket) == 0) {
             System.out.println("Paket tidak ditemukan");
         }
+    }
+
+    void prosedurJumlahData(String idPaket, String kodeMenu) {
+        System.out.println("Prosedur hitung jumlah data");
+        System.out.println("Jumlah menu di paket " + idPaket + ": "
+                + daftarPaket.countMenuDalamPaket(idPaket));
+        System.out.println("Jumlah paket berisi menu berbeda " + kodeMenu + ": "
+                + daftarPaket.countPaketDenganMenu(kodeMenu));
     }
 
     void prosedurHargaPaket(String idPaket) {
