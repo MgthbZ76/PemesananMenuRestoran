@@ -39,53 +39,80 @@ public class SistemPemesananRestoran {
         prosedurTambahMenu("003", "Es Teh", "Minuman", 25000);
         prosedurTambahMenu("004", "Es Jeruk", "Minuman", 20000);
         prosedurTambahMenu("005", "Kerupuk", "Makanan", 5000);
+        System.out.println();
         prosedurShowAllMenu();
+        System.out.println();
         prosedurCariMenu("002");
+        System.out.println();
         prosedurUbahMenu("001", "Nasi Goreng Spesial", 35000);
+        System.out.println();
         prosedurNonaktifkanMenu("005");
+        System.out.println();
         prosedurHapusMenu("005");
-
+        System.out.println();
         prosedurTambahPaket("001", "Hemat 1", "Nasi goreng dan es teh");
         prosedurTambahPaket("002", "Hemat 2", "Ayam geprek dan es jeruk");
+        System.out.println();
         prosedurTambahMenuKePaket("001", "001", 1);
         prosedurTambahMenuKePaket("001", "003", 1);
         prosedurTambahMenuKePaket("002", "002", 1);
         prosedurTambahMenuKePaket("002", "004", 1);
+        System.out.println();
         prosedurShowAllPaket();
+        System.out.println();
         prosedurCariPaket("002");
+        System.out.println();
         prosedurUbahPaket("001", "Hemat Pagi", "Paket sarapan");
+        System.out.println();
         prosedurJumlahData("001", "001");
+        System.out.println();
         prosedurHargaPaket("001");
+        System.out.println();
         prosedurHapusMenuDariPaket("002", "004");
+        System.out.println();
         prosedurHapusPaket("002");
-
+        System.out.println();
         prosedurBuatPesanan("001", 1, "Andi");
         prosedurBuatPesanan("002", 2, "Sari");
         prosedurBuatPesanan("003", 3, "Budi");
+        System.out.println();
         prosedurTambahItemPesanan("001", "002", 2);
         prosedurTambahItemPesanan("001", "004", 1);
         prosedurTambahItemPesanan("002", "003", 3);
         prosedurTambahItemPesanan("003", "001", 1);
+        System.out.println();
         prosedurPesanPaket("002", "001", 1);
+        System.out.println();
         prosedurUbahJumlahPorsi("001", "002", 3);
+        System.out.println();
         prosedurBatalkanItem("001", "004");
+        System.out.println();
         prosedurBatalkanPesanan("003");
-
+        System.out.println();
         prosedurHitungTotal("001");
+        System.out.println();
         prosedurBayarPesanan("001", 10000);
         prosedurBayarPesanan("001", 200000);
         prosedurBayarPesanan("002", 200000);
+        System.out.println();
         prosedurUbahJumlahPorsi("001", "002", 5);
+        System.out.println();
         prosedurStatusPesanan("001");
         prosedurStatusPesanan("003");
+        System.out.println();
         prosedurCetakStruk("001");
         prosedurCetakStruk("002");
-
+        System.out.println();
         prosedurTampilRiwayat();
+        System.out.println();
         prosedurCariRiwayatPelanggan("Andi");
+        System.out.println();
         prosedurLaporanPenjualan();
+        System.out.println();
         prosedurMenuTerlaris();
+        System.out.println();
         prosedurMenuPenjualanTerendah();
+        System.out.println();
         prosedurMenuFavorit("Andi");
 
          // // Data masih kosong
@@ -319,7 +346,7 @@ public class SistemPemesananRestoran {
         System.out.println("Prosedur hitung jumlah data");
         System.out.println("Jumlah menu di paket " + idPaket + ": "
                 + daftarPaket.countMenuDalamPaket(idPaket));
-        System.out.println("Jumlah paket berisi menu " + kodeMenu + ": "
+        System.out.println("Jumlah paket berisi menu berbeda " + kodeMenu + ": "
                 + daftarPaket.countPaketDenganMenu(kodeMenu));
     }
 
