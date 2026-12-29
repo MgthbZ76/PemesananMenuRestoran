@@ -169,8 +169,8 @@ public class SLLPaket {
                 }
 
                 while (currentChild != null) {
-                    System.out.println("  "
-                            + currentChild.data.menuRef.getNama()
+                    System.out.println(
+                            currentChild.data.menuRef.getNama()
                             + " | Porsi: "
                             + currentChild.data.jumlahPorsi);
 
@@ -193,34 +193,6 @@ public class SLLPaket {
                 jumlah++;
                 current = current.next;
             }
-        }
-
-        return jumlah;
-    }
-
-    public int countPaketDenganMenu(String kodeMenu) {
-        
-        NodePaket current = headPaket;
-        int jumlah = 0;
-
-        while (current != null) {
-
-            NodePaketanMenu currentChild = current.child;
-            boolean ditemukan = false;
-
-            while (currentChild != null && !ditemukan) {
-
-                if (currentChild.data.menuRef.getKode().equals(kodeMenu)) {
-                    ditemukan = true;
-                } else {
-                    currentChild = currentChild.next;
-                }
-            }
-
-            if (ditemukan) {
-                jumlah++;
-            }
-            current = current.next;
         }
 
         return jumlah;

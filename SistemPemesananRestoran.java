@@ -101,6 +101,7 @@ public class SistemPemesananRestoran {
         prosedurStatusPesanan("003");
         System.out.println();
         prosedurCetakStruk("001");
+        System.out.println();
         prosedurCetakStruk("002");
         System.out.println();
         prosedurTampilRiwayat();
@@ -248,7 +249,7 @@ public class SistemPemesananRestoran {
         } else {
             menu.setNama(nama);
             menu.setHarga(harga);
-            System.out.println("Menu berhasil diubah");
+            System.out.println("Menu dengan nama " + menu.getNama() + " berhasil diubah");
         }
     }
 
@@ -259,7 +260,7 @@ public class SistemPemesananRestoran {
             System.out.println("Menu tidak ditemukan");
         } else {
             menu.setAktif(false);
-            System.out.println("Menu berhasil dinonaktifkan");
+            System.out.println("Menu dengan nama " + menu.getNama() + " berhasil dinonaktifkan");
         }
     }
 
@@ -268,14 +269,11 @@ public class SistemPemesananRestoran {
         Menu menu = bstMenu.search(kode);
         if (menu == null) {
             System.out.println("Menu tidak ditemukan");
-        } else if (daftarPaket.countPaketDenganMenu(kode) > 0) {
-            System.out.println("Menu masih dipakai di paket");
         } else if (daftarRelasi.countPesananPerMenu(daftarMenu.search(kode)) > 0) {
             System.out.println("Menu sudah pernah dipesan, nonaktifkan saja");
         } else {
             daftarMenu.delete(menu);
             bstMenu.delete(kode);
-            System.out.println("Menu berhasil dihapus");
         }
     }
 
@@ -283,7 +281,7 @@ public class SistemPemesananRestoran {
         System.out.println("Menambahkan paket baru " + nama);
         int hasil = daftarPaket.insertPaket(new Paket(deskripsi, idPaket, nama));
         if (hasil == 1) {
-            System.out.println("Paket berhasil ditambahkan");
+            System.out.println("Paket " + nama + " berhasil ditambahkan");
         } else {
             System.out.println("ID paket sudah dipakai");
         }
@@ -297,14 +295,14 @@ public class SistemPemesananRestoran {
         } else if (!menu.isAktif()) {
             System.out.println("Menu sudah nonaktif");
         } else if (daftarPaket.insertPaketanMenu(idPaket, menu, jumlahPorsi) == 1) {
-            System.out.println("Menu berhasil ditambahkan");
+            System.out.println("Menu " + menu.getNama() + " berhasil ditambahkan");
         } else {
             System.out.println("Gagal menambah menu ke paket");
         }
     }
 
     void prosedurShowAllPaket() {
-        System.out.println("Daftar seluruh paket:");
+        System.out.println("======= Daftar seluruh paket =======");
         daftarPaket.printPaket();
     }
 
@@ -331,10 +329,11 @@ public class SistemPemesananRestoran {
     }
 
     void prosedurHapusMenuDariPaket(String idPaket, String kodeMenu) {
-        System.out.println("Prosedur hapus menu " + kodeMenu + " dari paket " + idPaket);
+        System.out.println("Prosedur hapus menu dengan kode " + kodeMenu + " dari paket " + idPaket);
         if (daftarPaket.deletePaketanMenu(idPaket, kodeMenu) == 0) {
             System.out.println("Menu tidak ada di paket");
         }
+        System.out.println("Menu dengan kode " + kodeMenu + " berhasil dihapus dari paket " + idPaket);
     }
 
     void prosedurHapusPaket(String idPaket) {
@@ -342,14 +341,13 @@ public class SistemPemesananRestoran {
         if (daftarPaket.deletePaket(idPaket) == 0) {
             System.out.println("Paket tidak ditemukan");
         }
+        System.out.println("Paket dengan ID " + idPaket + " berhasil dihapus");
     }
 
     void prosedurJumlahData(String idPaket, String kodeMenu) {
         System.out.println("Prosedur hitung jumlah data");
         System.out.println("Jumlah menu di paket " + idPaket + ": "
                 + daftarPaket.countMenuDalamPaket(idPaket));
-        System.out.println("Jumlah paket berisi menu berbeda " + kodeMenu + ": "
-                + daftarPaket.countPaketDenganMenu(kodeMenu));
     }
 
     void prosedurHargaPaket(String idPaket) {
@@ -370,7 +368,7 @@ public class SistemPemesananRestoran {
     }
 
     void prosedurBuatPesanan(String noPesanan, int noMeja, String nama) {
-        System.out.println("Prosedur buat pesanan " + noPesanan);
+        System.out.println("======= Prosedur buat pesanan " + noPesanan + " =======");
         if (daftarPesanan.searchPesanan(noPesanan) != null) {
             System.out.println("Nomor pesanan sudah ada");
         } else if (daftarBatal.searchPesanan(noPesanan) != null) {
@@ -409,7 +407,7 @@ public class SistemPemesananRestoran {
     }
 
     void prosedurPesanPaket(String noPesanan, String idPaket, int jumlahPaket) {
-        System.out.println("Prosedur pesan paket " + idPaket);
+        System.out.println("======= Prosedur pesan paket " + idPaket + " =======");
         NodePesanan pesanan = daftarPesanan.searchPesanan(noPesanan);
         NodePaket paket = daftarPaket.searchPaket(idPaket);
         if (pesanan == null) {
@@ -429,6 +427,7 @@ public class SistemPemesananRestoran {
                 prosedurTambahItemPesanan(noPesanan, c.data.menuRef.getKode(),
                         c.data.jumlahPorsi * jumlahPaket);
             }
+            System.out.println("Paket " + idPaket + " berhasil dipesan");
         }
     }
 
@@ -439,19 +438,19 @@ public class SistemPemesananRestoran {
         if (hasil == 1) {
             System.out.println("Porsi berhasil diubah");
         } else if (hasil == -1) {
-            System.out.println("Pesanan sudah lunas");
+            System.out.println("Pesanan sudah lunas, tidak bisa diubah");
         } else {
             System.out.println("Gagal mengubah porsi");
         }
     }
 
     void prosedurBatalkanItem(String noPesanan, String kodeMenu) {
-        System.out.println("Prosedur batalkan item " + kodeMenu);
+        System.out.println("======= Prosedur batalkan item " + kodeMenu + " =======");
         NodePesanan pesanan = daftarPesanan.searchPesanan(noPesanan);
         if (pesanan == null) {
             System.out.println("Pesanan tidak ditemukan");
         } else if (pesanan.data.isStatusBayar()) {
-            System.out.println("Pesanan sudah lunas");
+            System.out.println("Pesanan sudah lunas, tidak bisa diubah");
         } else if (daftarRelasi.deleteRelasi(pesanan, daftarMenu.search(kodeMenu)) == 1) {
             System.out.println("Item dibatalkan");
         } else {
@@ -465,7 +464,7 @@ public class SistemPemesananRestoran {
         if (pesanan == null) {
             System.out.println("Pesanan tidak ditemukan");
         } else if (pesanan.data.isStatusBayar()) {
-            System.out.println("Pesanan sudah lunas");
+            System.out.println("Pesanan sudah lunas, tidak bisa dibatalkan");
         } else {
             for (NodeMenu m = daftarMenu.head; m != null; m = m.next) {
                 daftarRelasi.deleteRelasi(pesanan, m);
@@ -494,7 +493,7 @@ public class SistemPemesananRestoran {
         if (pesanan == null) {
             System.out.println("Pesanan tidak ditemukan");
         } else if (pesanan.data.isStatusBayar()) {
-            System.out.println("Pesanan sudah lunas");
+            System.out.println("Pesanan sudah lunas, tidak bisa dibayar lagi");
         } else if (daftarRelasi.countMenuPerPesanan(pesanan) == 0) {
             System.out.println("Pesanan masih kosong");
         } else if (uang < hitungTotal(pesanan)) {
@@ -520,7 +519,7 @@ public class SistemPemesananRestoran {
     }
 
     void prosedurCetakStruk(String noPesanan) {
-        System.out.println("Prosedur cetak struk " + noPesanan);
+        System.out.println("======= Prosedur cetak struk " + noPesanan + " =======");
         NodePesanan pesanan = daftarPesanan.searchPesanan(noPesanan);
         if (pesanan == null) {
             System.out.println("Pesanan tidak ditemukan");
@@ -533,7 +532,7 @@ public class SistemPemesananRestoran {
     }
 
     void prosedurTampilRiwayat() {
-        System.out.println("Prosedur riwayat transaksi");
+        System.out.println("======= Prosedur riwayat transaksi =======");
         for (NodePesanan p = daftarPesanan.head; p != null; p = p.next) {
             if (p.data.isStatusBayar()) {
                 System.out.println(p.data.getNoPesanan() + " | " + p.data.getNamaPelanggan()
@@ -547,15 +546,15 @@ public class SistemPemesananRestoran {
     }
 
     void prosedurCariRiwayatPelanggan(String namaPelanggan) {
-        System.out.println("Prosedur cari riwayat pelanggan " + namaPelanggan);
-        System.out.println("Pesanan tercatat:");
+        System.out.println("======= Prosedur cari riwayat pelanggan " + namaPelanggan + " =======");
+        System.out.println("Pesanan tercatat");
         daftarPesanan.searchPesananByPelanggan(namaPelanggan);
-        System.out.println("Pesanan dibatalkan:");
+        System.out.println("Pesanan dibatalkan");
         daftarBatal.searchPesananByPelanggan(namaPelanggan);
     }
 
     void prosedurLaporanPenjualan() {
-        System.out.println("Prosedur laporan penjualan");
+        System.out.println("======= Prosedur laporan penjualan =======");
         for (NodeMenu m = daftarMenu.head; m != null; m = m.next) {
             System.out.println(m.data.getNama() + ": " + terjual(m) + " porsi");
         }
