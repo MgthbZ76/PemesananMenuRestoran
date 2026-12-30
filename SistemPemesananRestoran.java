@@ -269,8 +269,6 @@ public class SistemPemesananRestoran {
         Menu menu = bstMenu.search(kode);
         if (menu == null) {
             System.out.println("Menu tidak ditemukan");
-        } else if (daftarRelasi.countPesananPerMenu(daftarMenu.search(kode)) > 0) {
-            System.out.println("Menu sudah pernah dipesan, nonaktifkan saja");
         } else {
             daftarMenu.delete(menu);
             bstMenu.delete(kode);
@@ -332,16 +330,18 @@ public class SistemPemesananRestoran {
         System.out.println("Prosedur hapus menu dengan kode " + kodeMenu + " dari paket " + idPaket);
         if (daftarPaket.deletePaketanMenu(idPaket, kodeMenu) == 0) {
             System.out.println("Menu tidak ada di paket");
-        }
+        } else {
         System.out.println("Menu dengan kode " + kodeMenu + " berhasil dihapus dari paket " + idPaket);
+        }
     }
 
     void prosedurHapusPaket(String idPaket) {
         System.out.println("Menghapus paket dengan ID " + idPaket);
         if (daftarPaket.deletePaket(idPaket) == 0) {
             System.out.println("Paket tidak ditemukan");
-        }
+        } else {
         System.out.println("Paket dengan ID " + idPaket + " berhasil dihapus");
+        }
     }
 
     void prosedurJumlahData(String idPaket, String kodeMenu) {

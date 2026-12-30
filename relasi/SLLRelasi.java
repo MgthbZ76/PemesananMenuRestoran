@@ -90,7 +90,6 @@ public class SLLRelasi {
             }
             current = current.next;
         }
-
         return 0;
     }
 
@@ -159,7 +158,6 @@ public class SLLRelasi {
             System.out.println("Pesanan tidak valid.");
             return;
         }
-
         System.out.println(parent.data);
         System.out.println("Daftar Menu:");
 
@@ -176,7 +174,6 @@ public class SLLRelasi {
             }
             current = current.next;
         }
-
         if (!ditemukan) {
             System.out.println("Belum ada menu pada pesanan ini.");
         }
@@ -213,7 +210,6 @@ public class SLLRelasi {
             }
             current = current.next;
         }
-
         if (!ditemukan) {
             System.out.println("Belum ada pesanan untuk menu ini.");
         }
@@ -236,25 +232,5 @@ public class SLLRelasi {
             current = current.next;
         }
         return jumlahMenu;
-    }
-
-    public int countPesananPerMenu(NodeMenu child) {
-        if (child == null || child.data == null) {
-            return 0;
-        }
-
-        int jumlahPesanan = 0;
-        NodeRelasi current = head;
-        while (current != null) {
-            if (current.data != null && current.data.getChild() != null
-                && current.data.getChild().data != null
-                && current.data.getChild().data.getKode().equalsIgnoreCase(child.data.getKode())
-                && current.data.getParent() != null)
-            {
-                jumlahPesanan++;
-            }
-            current = current.next;
-        }
-        return jumlahPesanan;
     }
 }
